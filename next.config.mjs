@@ -1,1 +1,1 @@
-export default {};
+export default { serverExternalPackages: ['@electric-sql/pglite'] };

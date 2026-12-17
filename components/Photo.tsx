@@ -1,9 +1,8 @@
 'use client';
 import { useState } from 'react';
-import { toDirectImageUrl } from '@/lib/media';
 
 export function Photo({ url, name, className }: { url: string; name: string; className: string }) {
-  const src = toDirectImageUrl(url);
+  const src = url;
   const [broken, setBroken] = useState<string | null>(null);
 
   if (!src || broken === src) {
@@ -15,6 +14,6 @@ export function Photo({ url, name, className }: { url: string; name: string; cla
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={src} alt={name} loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(src)} className={`object-cover ${className}`} />
+    <img src={src} alt={name} loading="lazy" onError={() => setBroken(src)} className={`object-cover ${className}`} />
   );
 }

@@ -1,7 +1,6 @@
-import { forward } from '@/lib/backend';
-
-export const maxDuration = 30;
+import { handle, jsonBody, noStore } from '@/lib/http';
+import { vote } from '@/lib/store';
 
 export function POST(request: Request) {
-  return forward(request, 'vote', ['email', 'choice']);
+  return handle(async (db) => Response.json(await vote(db, await jsonBody(request)), noStore));
 }

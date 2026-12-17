@@ -1,7 +1,6 @@
-import { forward } from '@/lib/backend';
-
-export const maxDuration = 30;
+import { handle, jsonBody, noStore } from '@/lib/http';
+import { register } from '@/lib/store';
 
 export function POST(request: Request) {
-  return forward(request, 'register', ['email', 'fullName', 'characterName', 'selfieFilename']);
+  return handle(async (db) => Response.json(await register(db, await jsonBody(request)), noStore));
 }
