@@ -7,9 +7,10 @@ Next.js app on Vercel with a Postgres database. No Google Sheet, Dropbox or gues
 | `/register` | Full name, character name, `@agilent.com` email, optional selfie |
 | `/` | Email check, photo gallery, one vote per email |
 | `/dashboard` | Leaderboard, refreshed every 10 s. Use `/dashboard?scroll` on a big screen |
+| `/showcase` | 16:9 slideshow of everyone registered. Arrows, space (pause), F (full screen), `?s=10` seconds per slide |
 | `/admin` | Organiser: import, photos, remove guests, reset votes, export results |
 
-Selfies are cropped to 3:4 and resized to 600×800 JPEG in the guest's browser, then stored in the database.
+Guests position and zoom their selfie (or keep the whole photo); it is saved as a 900×1200 JPEG under 500 KB, then stored in the database.
 
 ## Deploy
 1. Import this repo at vercel.com/new. Add the environment variable `ADMIN_PASSWORD` (long, not reused) and deploy.

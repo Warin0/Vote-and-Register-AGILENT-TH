@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Banner } from '@/components/Banner';
 import { CandidateCard } from '@/components/CandidateCard';
 import { Confetti } from '@/components/Party';
+import { Preview } from '@/components/Preview';
 import { postJson, usePartyData } from '@/lib/client';
 import type { Candidate } from '@/lib/types';
 
@@ -14,6 +15,7 @@ export default function VotePage() {
   const [hasVoted, setHasVoted] = useState(false);
   const [busy, setBusy] = useState('');
   const [party, setParty] = useState(false);
+  const [preview, setPreview] = useState<Candidate | null>(null);
   const [message, setMessage] = useState<{ kind: 'success' | 'error'; text: string } | null>(null);
 
   async function enter(e: React.FormEvent) {
@@ -33,7 +35,6 @@ export default function VotePage() {
   }
 
   async function vote(c: Candidate) {
-    if (!window.confirm(`Vote for ${c.characterName}? You can only vote once.`)) return;
     setBusy(c.id);
     setMessage(null);
     try {
@@ -45,6 +46,7 @@ export default function VotePage() {
       setMessage({ kind: 'error', text: (err as Error).message });
       refresh();
     }
+    setPreview(null);
     setBusy('');
   }
 
@@ -80,9 +82,12 @@ export default function VotePage() {
           {!data && !error && <p className="text-violet-600">Summoning the characters… 🪄</p>}
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {candidates.map((c, i) => (
-              <CandidateCard index={i} key={c.id} candidate={c} onVote={() => vote(c)} disabled={hasVoted || busy !== ''} sending={busy === c.id} />
+              <CandidateCard index={i} key={c.id} candidate={c} hasVoted={hasVoted} onOpen={() => setPreview(c)} />
             ))}
           </ul>
+          {preview && (
+            <Preview candidate={preview} hasVoted={hasVoted} sending={busy === preview.id} onVote={() => vote(preview)} onClose={() => setPreview(null)} />
+          )}
         </>
       )}
     </main>

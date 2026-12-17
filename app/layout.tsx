@@ -18,8 +18,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <span aria-hidden className="animate-wiggle mr-1 inline-block">🪩</span>
             <span className="max-sm:hidden">Agilent </span>Staff Party 2026
           </span>
-          {[['/', 'Vote'], ['/register', 'Join'], ['/dashboard', 'Scores']].map(([href, label]) => (
-            <Link key={href} href={href} className="rounded-full bg-white/80 px-3 py-1.5 transition-transform hover:-translate-y-0.5 hover:-rotate-3 hover:bg-amber-200">{label}</Link>
+          {[['/', 'Vote'], ['/register', 'Join'], ['/dashboard', 'Scores'], ['/showcase', 'Show']].map(([href, label]) => (
+            <Link key={href} href={href} className={`${href === '/showcase' ? 'max-sm:hidden ' : ''}rounded-full bg-white/80 px-3 py-1.5 transition-transform hover:-translate-y-0.5 hover:-rotate-3 hover:bg-amber-200`}>{label}</Link>
           ))}
         </nav>
         {children}

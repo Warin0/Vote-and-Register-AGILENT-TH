@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { Banner } from '@/components/Banner';
 import { LeaderboardRow } from '@/components/LeaderboardRow';
+import { Podium } from '@/components/Podium';
 import { usePartyData } from '@/lib/client';
 import { useSlide } from '@/lib/useSlide';
 
@@ -9,6 +10,9 @@ export default function DashboardPage() {
   const { data, error } = usePartyData(10_000);
   const topScore = data?.candidates[0]?.score ?? 0;
   useAutoScroll();
+  // The podium appears with the first vote; until then everyone is in the list.
+  const top = topScore ? (data?.candidates.slice(0, 3).filter((c) => c.score > 0) ?? []) : [];
+  const rest = data?.candidates.slice(top.length) ?? [];
   const list = useSlide<HTMLOListElement>(data);
 
   return (
@@ -26,10 +30,12 @@ export default function DashboardPage() {
       </header>
       {error && <Banner kind="error">{error} Retrying every 10 seconds.</Banner>}
       {!data && !error && <p className="text-violet-600">Loading…</p>}
-      {/* Columns fill top-to-bottom, so ranking reads down the left column first. */}
-      <ol ref={list} className="relative gap-3 pt-3 md:columns-2 2xl:columns-3">
-        {data?.candidates.map((c) => <LeaderboardRow key={c.id} candidate={c} topScore={topScore} />)}
-      </ol>
+      <div className={top.length ? 'grid items-start gap-6 xl:grid-cols-[2fr_3fr]' : ''}>
+        {top.length > 0 && <div className="xl:sticky xl:top-4"><Podium top={top} /></div>}
+        <ol ref={list} className="relative grid content-start gap-3 pt-3 sm:grid-cols-[repeat(auto-fill,minmax(17rem,1fr))]">
+          {rest.map((c) => <LeaderboardRow key={c.id} candidate={c} topScore={topScore} />)}
+        </ol>
+      </div>
     </main>
   );
 }

@@ -1,16 +1,19 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Banner } from '@/components/Banner';
 import { Confetti } from '@/components/Party';
+import { PhotoEditor } from '@/components/PhotoEditor';
 import { postJson } from '@/lib/client';
-import { resizePhoto } from '@/lib/resize';
+import { DEFAULT_CROP, encodePhoto, loadPhoto } from '@/lib/resize';
 
 const empty = { fullName: '', characterName: '', email: '' };
 
 export default function RegisterPage() {
   const [form, setForm] = useState(empty);
-  const [photo, setPhoto] = useState('');
+  const [photo, setPhoto] = useState<HTMLCanvasElement | null>(null);
+  const [crop, setCrop] = useState(DEFAULT_CROP);
+  const canvas = useRef<HTMLCanvasElement>(null);
   const [preparing, setPreparing] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<'' | 'registered' | 'photo'>('');
@@ -20,12 +23,13 @@ export default function RegisterPage() {
 
   async function choose(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    setPhoto('');
+    setPhoto(null);
+    setCrop(DEFAULT_CROP);
     setError('');
     if (!file) return;
     setPreparing(true);
     try {
-      setPhoto(await resizePhoto(file));
+      setPhoto(await loadPhoto(file));
     } catch (err) {
       setError((err as Error).message);
       e.target.value = '';
@@ -38,7 +42,7 @@ export default function RegisterPage() {
     setBusy(true);
     setError('');
     try {
-      const res = await postJson<{ photoAdded: boolean }>('/api/register', { ...form, photo });
+      const res = await postJson<{ photoAdded: boolean }>('/api/register', { ...form, photo: photo && canvas.current ? encodePhoto(canvas.current) : '' });
       setDone(res.photoAdded ? 'photo' : 'registered');
     } catch (err) {
       setError((err as Error).message);
@@ -67,10 +71,7 @@ export default function RegisterPage() {
               <input type="file" accept="image/*" onChange={choose} />
             </label>
             {preparing && <p className="text-sm text-violet-600">Making you look good… ✨</p>}
-            {photo && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={`data:image/jpeg;base64,${photo}`} alt="Your selfie as it will appear" className="card animate-pop mx-auto aspect-[3/4] w-40 -rotate-3" />
-            )}
+            {photo && <PhotoEditor source={photo} crop={crop} onChange={setCrop} canvasRef={canvas} />}
             <p className="text-sm text-violet-600">Your name, character and photo are shown to everyone who opens this site.</p>
             {error && <Banner kind="error">{error}</Banner>}
             <button disabled={busy || preparing} className="btn w-full">
