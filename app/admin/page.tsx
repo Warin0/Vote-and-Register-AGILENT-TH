@@ -42,7 +42,7 @@ export default function AdminPage() {
         <h1 className="text-2xl font-black">Organiser</h1>
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); run('list'); }}>
           <label className="block">Password<input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></label>
-          <button disabled={busy} className="w-full rounded-xl bg-amber-400 py-3 font-bold text-slate-950 disabled:opacity-50">Open</button>
+          <button disabled={busy} className="btn w-full">Open</button>
         </form>
         {message && <Banner kind={message.kind}>{message.text}</Banner>}
       </main>
@@ -51,34 +51,34 @@ export default function AdminPage() {
 
   const q = filter.trim().toLowerCase();
   const shown = guests.filter((g) => `${g.full_name} ${g.character_name} ${g.email}`.toLowerCase().includes(q));
-  const button = 'cursor-pointer rounded-lg border border-white/20 px-3 py-2 text-sm hover:bg-white/10';
+  const button = 'cursor-pointer rounded-full border-2 border-violet-200 bg-white px-4 py-2 text-sm font-semibold hover:bg-amber-100';
 
   return (
     <main className="mx-auto max-w-3xl space-y-4 p-4">
       <h1 className="text-2xl font-black">Organiser</h1>
-      <p className="text-slate-400">{guests.length} guests · {guests.filter((g) => g.voted).length} have voted · {guests.filter((g) => !g.photo_version).length} without photo</p>
+      <p className="text-violet-600">{guests.length} guests · {guests.filter((g) => g.voted).length} have voted · {guests.filter((g) => !g.photo_version).length} without photo</p>
       <fieldset disabled={busy} className="flex flex-wrap gap-2">
         <label className={button}>Import CSV
           <input type="file" accept=".csv,text/csv" hidden onChange={(e) => { const f = picked(e); if (f) run('import', async () => ({ csv: await f.text() })); }} />
         </label>
         <button className={button} onClick={() => run('export')}>Export results</button>
         <button className={button} onClick={() => run('list')}>Refresh</button>
-        <button className={`${button} text-rose-300`} onClick={() => window.confirm('Delete ALL votes? This cannot be undone.') && run('clearVotes', undefined, 'All votes deleted.')}>Reset votes</button>
+        <button className={`${button} text-rose-700`} onClick={() => window.confirm('Delete ALL votes? This cannot be undone.') && run('clearVotes', undefined, 'All votes deleted.')}>Reset votes</button>
       </fieldset>
       {message && <Banner kind={message.kind}>{message.text}</Banner>}
       <input placeholder="Search name, character or email" aria-label="Search guests" value={filter} onChange={(e) => setFilter(e.target.value)} />
       <ul className="space-y-2">
         {shown.map((g) => (
-          <li key={g.id} className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 p-3">
+          <li key={g.id} className="flex flex-wrap items-center gap-3 card p-3">
             <Photo url={g.photo_version ? `/api/photo/${g.id}?v=${g.photo_version}` : ''} name={g.character_name} className="size-12 rounded-full" />
             <div className="min-w-40 flex-1">
               <p className="font-semibold break-words">{g.character_name}</p>
-              <p className="text-sm break-all text-slate-400">{g.full_name} · {g.email} · {g.score} votes</p>
+              <p className="text-sm break-all text-violet-600">{g.full_name} · {g.email} · {g.score} votes</p>
             </div>
             <label className={button}>Photo
               <input type="file" accept="image/*" hidden disabled={busy} aria-label={`Photo for ${g.full_name}`} onChange={(e) => { const f = picked(e); if (f) run('photo', async () => ({ id: g.id, photo: await resizePhoto(f) }), `Photo saved for ${g.full_name}.`); }} />
             </label>
-            <button disabled={busy} className={`${button} text-rose-300`} onClick={() => window.confirm(`Remove ${g.full_name}, their vote and the votes they received?`) && run('remove', () => ({ id: g.id }), 'Removed.')}>Remove</button>
+            <button disabled={busy} className={`${button} text-rose-700`} onClick={() => window.confirm(`Remove ${g.full_name}, their vote and the votes they received?`) && run('remove', () => ({ id: g.id }), 'Removed.')}>Remove</button>
           </li>
         ))}
       </ul>

@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { Banner } from '@/components/Banner';
+import { Confetti } from '@/components/Party';
 import { postJson } from '@/lib/client';
 import { resizePhoto } from '@/lib/resize';
 
@@ -47,32 +48,33 @@ export default function RegisterPage() {
 
   return (
     <main className="mx-auto max-w-md space-y-4 p-4">
-      <h1 className="text-2xl font-black">Register your character</h1>
+      <h1 className="text-center text-3xl font-black text-violet-900">Who are you tonight? <span aria-hidden className="animate-wiggle inline-block">🎭</span></h1>
       {done ? (
         <>
+          <Confetti />
           <Banner kind="success">{done === 'photo' ? 'You were already registered. Your photo has been added.' : `You are registered as ${form.characterName}.`}</Banner>
-          <Link href="/" className="block rounded-xl bg-amber-400 py-3 text-center font-bold text-slate-950">Go to voting</Link>
+          <Link href="/" className="btn block">Go vote! 🗳️</Link>
         </>
       ) : (
         <>
-          <form onSubmit={submit} className="space-y-3">
-            <label className="block">Full name<input required maxLength={120} autoComplete="name" value={form.fullName} onChange={set('fullName')} /></label>
-            <label className="block">Character name<input required maxLength={120} value={form.characterName} onChange={set('characterName')} /></label>
+          <form onSubmit={submit} className="card animate-pop space-y-4 p-5">
+            <label className="block">Full name (the boring one)<input required maxLength={120} autoComplete="name" value={form.fullName} onChange={set('fullName')} /></label>
+            <label className="block">Character name (the fabulous one)<input required maxLength={120} value={form.characterName} onChange={set('characterName')} /></label>
             <label className="block">Agilent email
               <input required type="email" autoComplete="email" pattern="\s*[^@\s]+@[Aa][Gg][Ii][Ll][Ee][Nn][Tt]\.[Cc][Oo][Mm]\s*" title="Use your @agilent.com email" placeholder="name@agilent.com" value={form.email} onChange={set('email')} />
             </label>
-            <label className="block">Selfie (optional)
+            <label className="block">Selfie (optional, duck face allowed 🦆)
               <input type="file" accept="image/*" onChange={choose} />
             </label>
-            {preparing && <p className="text-sm text-slate-400">Preparing photo…</p>}
+            {preparing && <p className="text-sm text-violet-600">Making you look good… ✨</p>}
             {photo && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={`data:image/jpeg;base64,${photo}`} alt="Your selfie as it will appear" className="mx-auto aspect-[3/4] w-40 rounded-xl" />
+              <img src={`data:image/jpeg;base64,${photo}`} alt="Your selfie as it will appear" className="card animate-pop mx-auto aspect-[3/4] w-40 -rotate-3" />
             )}
-            <p className="text-sm text-slate-400">Your name, character and photo are shown to everyone who opens this site.</p>
+            <p className="text-sm text-violet-600">Your name, character and photo are shown to everyone who opens this site.</p>
             {error && <Banner kind="error">{error}</Banner>}
-            <button disabled={busy || preparing} className="w-full rounded-xl bg-amber-400 py-3 font-bold text-slate-950 disabled:opacity-50">
-              {busy ? 'Saving…' : 'Register'}
+            <button disabled={busy || preparing} className="btn w-full">
+              {busy ? 'Rolling out the red carpet…' : 'Count me in! 🎉'}
             </button>
           </form>
         </>

@@ -7,7 +7,7 @@ export function Photo({ url, name, className }: { url: string; name: string; cla
 
   if (!src || broken === src) {
     return (
-      <div role="img" aria-label={`No photo for ${name}`} className={`@container grid place-items-center bg-linear-to-br from-indigo-900 to-fuchsia-900 font-bold text-white/70 ${className}`}>
+      <div role="img" aria-label={`No photo for ${name}`} className={`@container grid place-items-center bg-linear-to-br from-amber-300 via-pink-400 to-violet-500 font-bold text-white ${className}`}>
         <span className="text-[40cqw]">{Array.from(name)[0]?.toUpperCase()}</span>
       </div>
     );
