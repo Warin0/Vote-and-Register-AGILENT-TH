@@ -17,6 +17,8 @@ Selfies are cropped to 3:4 and resized to 600×800 JPEG in the guest's browser, 
    This sets `DATABASE_URL`.
 3. **Redeploy** (Deployments > ⋯ > Redeploy). The tables are created on first use.
 
+Then open `/api/health`. It should show `"database":"ok"`; otherwise it says what is missing.
+
 The functions run in Singapore (`vercel.json`); keep the database in the same region.
 
 ## Bring over existing registrations
