@@ -38,7 +38,3 @@ input[type="file"] {
 @utility card {
   @apply rounded-3xl border-2 border-violet-200 bg-white/85 shadow-[0_6px_0_rgb(109_40_217/0.15)];
 }
-
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after { animation: none !important; transition: none !important; }
-}

@@ -29,7 +29,7 @@ export function Confetti() {
     colour: COLOURS[i % COLOURS.length],
   })));
   const drop = (el: HTMLSpanElement | null, p: (typeof pieces)[number]) => {
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!el) return;
     el.animate(
       [
         { transform: 'translate(0, 0) rotate(0)', opacity: 1 },
